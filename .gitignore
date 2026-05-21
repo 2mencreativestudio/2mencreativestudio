@@ -1,0 +1,13 @@
+.vercel
+.agent/
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+*.db
+*.sqlite
+*.sqlite3
+backend/env.sqlite.txt

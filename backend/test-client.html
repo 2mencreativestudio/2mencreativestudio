@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Backend Test Client</title>
+  <style>
+    body { font-family: system-ui,Segoe UI,Roboto,Arial; padding:20px; max-width:900px }
+    button{ margin:6px 8px 6px 0 }
+    pre{ background:#f6f8fa;border:1px solid #e1e4e8;padding:12px;white-space:pre-wrap }
+    label{display:block;margin-top:8px}
+    input,textarea,select{width:100%;max-width:480px;padding:6px;margin-top:4px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <h1>Portfolio Backend — Test Client</h1>
+  <p>Quick UI to call the running backend at <code>http://localhost:5000</code>.</p>
+
+  <div class="row">
+    <button id="btnRoot">GET /</button>
+    <button id="btnHealth">GET /health</button>
+    <button id="btnPortfolio">GET /api/portfolio</button>
+  </div>
+
+  <h2>Contact Form (POST /api/contact)</h2>
+  <form id="contactForm">
+    <label>Name<input name="name" required value="Test User"></label>
+    <label>Email<input name="email" required value="test@example.com"></label>
+    <label>Phone<input name="phone" value=""></label>
+    <label>Service Interest
+      <select name="service_interest">
+        <option>Web Development</option>
+        <option>UI/UX</option>
+        <option>Consulting</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message">Hello — testing contact endpoint.</textarea></label>
+    <div class="row"><button type="submit">Send Contact</button><button type="button" id="btnClear">Clear</button></div>
+  </form>
+
+  <h2>Response</h2>
+  <pre id="output">No requests yet.</pre>
+
+  <script>
+    const BASE = 'http://localhost:5000';
+    const out = document.getElementById('output');
+
+    function show(obj){ out.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2) }
+
+    async function get(path){
+      show('Loading ' + path + '...');
+      try{
+        const res = await fetch(BASE + path, { credentials: 'include' });
+        const body = await res.json().catch(()=> null);
+        show({ status: res.status, ok: res.ok, body });
+      }catch(e){ show('Fetch error: ' + e.message) }
+    }
+
+    document.getElementById('btnRoot').addEventListener('click', ()=> get('/'));
+    document.getElementById('btnHealth').addEventListener('click', ()=> get('/health'));
+    document.getElementById('btnPortfolio').addEventListener('click', ()=> get('/api/portfolio'));
+
+    document.getElementById('contactForm').addEventListener('submit', async (ev)=>{
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const payload = Object.fromEntries(fd.entries());
+      show('Sending contact...');
+      try{
+        const res = await fetch(BASE + '/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const body = await res.json().catch(()=>null);
+        show({ status: res.status, ok: res.ok, body });
+      }catch(e){ show('Fetch error: ' + e.message) }
+    });
+
+    document.getElementById('btnClear').addEventListener('click', ()=> out.textContent = '');
+
+    // Helpful note: when opened via file:// the origin is "null". Server allows 'null' in CORS by default in this project.
+  </script>
+</body>
+</html>

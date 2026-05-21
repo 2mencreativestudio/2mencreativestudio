@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-dark text-white;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-dark-secondary;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary/30 rounded;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-primary/50;
+    }
+}
+
+@layer components {
+
+    /* Card styles */
+    .card {
+        @apply bg-dark-secondary border border-border rounded-lg p-6;
+    }
+
+    /* Input styles */
+    .input {
+        @apply w-full px-4 py-2 bg-dark-tertiary border border-border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+    }
+
+    /* Button styles */
+    .btn {
+        @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-primary {
+        @apply bg-gradient-to-r from-primary-light to-primary text-dark hover:shadow-gold;
+    }
+
+    .btn-secondary {
+        @apply border-2 border-primary text-primary hover:bg-primary hover:text-dark;
+    }
+
+    .btn-danger {
+        @apply bg-red-600 text-white hover:bg-red-700;
+    }
+
+    /* Table styles */
+    .table {
+        @apply w-full;
+    }
+
+    .table th {
+        @apply text-left py-3 px-4 border-b border-border text-primary font-semibold;
+    }
+
+    .table td {
+        @apply py-3 px-4 border-b border-border;
+    }
+
+    .table tr:hover {
+        @apply bg-dark-tertiary/50;
+    }
+}
+
+/* TipTap Editor Styles */
+.ProseMirror {
+    @apply min-h-[200px] px-4 py-3 outline-none;
+}
+
+.ProseMirror p {
+    @apply mb-3;
+}
+
+.ProseMirror h1 {
+    @apply text-3xl font-bold mb-4;
+}
+
+.ProseMirror h2 {
+    @apply text-2xl font-bold mb-3;
+}
+
+.ProseMirror h3 {
+    @apply text-xl font-bold mb-2;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+    @apply pl-6 mb-3;
+}
+
+.ProseMirror ul {
+    @apply list-disc;
+}
+
+.ProseMirror ol {
+    @apply list-decimal;
+}
+
+.ProseMirror blockquote {
+    @apply border-l-4 border-primary pl-4 italic my-4;
+}
+
+.ProseMirror code {
+    @apply bg-dark-tertiary px-2 py-1 rounded text-sm;
+}
+
+.ProseMirror pre {
+    @apply bg-dark-tertiary p-4 rounded my-4 overflow-x-auto;
+}
+
+.ProseMirror img {
+    @apply max-w-full h-auto rounded;
+}
+
+/* Loading Spinner */
+.spinner {
+    @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+}
+
+/* Transitions */
+.fade-enter {
+    opacity: 0;
+}
+
+.fade-enter-active {
+    opacity: 1;
+    transition: opacity 200ms;
+}
+
+.fade-exit {
+    opacity: 1;
+}
+
+.fade-exit-active {
+    opacity: 0;
+    transition: opacity 200ms;
+}
